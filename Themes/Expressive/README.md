@@ -30,21 +30,7 @@ What behaves differently from stock:
 3. Save the project. This also makes the HMI much smaller.
 4. Export the TFT as `tft/OpenNeptuneUi.tft` in this folder. The installer lists the theme once that file exists.
 
-## Change the design
-
-Everything is generated from `dev-resources/elegoo_neptune_klipper.HMI`:
-
-```
-python source/build.py --patcher PATH_TO_HMI-PATCHER
-```
-
-This needs Python 3.9+, Java 17+ and HMI-patcher, and overwrites the HMI. Compile it again afterwards.
-
-- `source/M3.java`: colors, shapes, icons and components
-- `source/Theme.java`: the pictures
-- `source/layout.py`: position, size, font and color of the components, translations, and the amber nozzle temperature
-- `source/Preview.java`: draws pages roughly as the display does
-- `source/verify.py`: stops the build if anything but the look differs from stock; intended exceptions are listed there
-- `source/mkfont.py`: makes the fonts in `source/fonts` (`3.zi` and `4.zi` are the large bold ones)
+Type: Roboto. Some icons are from Google's Material Icons. Both are licensed under the
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 Created by: Ginobeano

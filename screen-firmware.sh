@@ -3,7 +3,8 @@
 # Exit on error
 set -e
 
-FIRMWARE_PATH="${HOME}/display_firmware"
+# The folder this script is in, so the repository works wherever it was cloned
+FIRMWARE_PATH="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 CONNECTOR_PATH="${HOME}/display_connector"
 THEMES_PATH="$FIRMWARE_PATH/Themes"
 THEME_TFT="tft/OpenNeptuneUi.tft"
