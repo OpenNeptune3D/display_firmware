@@ -1,0 +1,810 @@
+Page file2  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 2
+        bco      : 65535  // #FFFFFF
+        pic      : 1
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+            }
+            t25.font=0
+            if(langue==0)
+            {
+              t25.font=1
+              t25.txt="文件"
+            }else if(langue==1)
+            {
+              t25.txt="Files"
+            }else if(langue==2)
+            {
+              t25.txt="Ficheros"
+            }else if(langue==3)
+            {
+              t25.txt="Fichiers"
+            }else if(langue==4)
+            {
+              t25.txt="File"
+            }else if(langue==5)
+            {
+              t25.txt="Файлы"
+            }else if(langue==6)
+            {
+              t25.txt="Dateien"
+            }else if(langue==7)
+            {
+              t25.font=1
+              t25.txt="ファイル"
+            }
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Timer tm_rest  // id 1
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }
+
+Crop Picture q15  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 11
+        y        : 395
+        w        : 120
+        h        : 67
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 1
+
+Crop Picture q16  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 137
+        y        : 395
+        w        : 119
+        h        : 64
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 1
+
+Crop Picture q10  // id 4
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 10
+        y        : 55
+        w        : 247
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 1
+
+Crop Picture q11  // id 5
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 11
+        y        : 123
+        w        : 247
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 1
+
+Crop Picture q12  // id 6
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 13
+        y        : 189
+        w        : 247
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 1
+
+Crop Picture q13  // id 7
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 12
+        y        : 255
+        w        : 247
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 1
+
+Crop Picture q14  // id 8
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 12
+        y        : 322
+        w        : 247
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 1
+
+Hotspot m0  // id 9
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 82
+        h        : 41
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Hotspot m1  // id 10
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 19
+        y        : 403
+        w        : 107
+        h        : 49
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            q15.picc=30
+        Touch Release Event
+            q15.picc=1
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Hotspot m2  // id 11
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 145
+        y        : 403
+        w        : 107
+        h        : 50
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            q16.picc=30
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 2,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            q16.picc=1
+
+Text t25  // id 12
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 46
+        y        : 11
+        w        : 184
+        h        : 25
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "文件"
+        txt_maxl : 32
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Picture p10  // id 13
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 28
+        y        : 74
+        w        : 26
+        h        : 26
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 195
+
+Picture p11  // id 14
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 28
+        y        : 141
+        w        : 26
+        h        : 26
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 195
+
+Picture p12  // id 15
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 28
+        y        : 209
+        w        : 26
+        h        : 26
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 195
+
+Picture p13  // id 16
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 28
+        y        : 275
+        w        : 26
+        h        : 26
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 195
+
+Picture p14  // id 17
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 28
+        y        : 341
+        w        : 26
+        h        : 26
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 195
+
+Text t10  // id 18
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 57
+        y        : 62
+        w        : 197
+        h        : 54
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : ""
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            t10.pco=65504
+            q10.picc=30
+        Touch Release Event
+            //printh 5A A5
+            //printh 06
+            //printh 83
+            //printh 21 99
+            //printh 01
+            //printh 00 01
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 7,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            t10.pco=65535
+            q10.picc=1
+
+Text t11  // id 19
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 56
+        y        : 129
+        w        : 197
+        h        : 54
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : ""
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            t11.pco=65504
+            q11.picc=30
+        Touch Release Event
+            //printh 5A A5
+            //printh 06
+            //printh 83
+            //printh 21 99
+            //printh 01
+            //printh 00 02
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 8,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            t11.pco=65535
+            q11.picc=1
+
+Text t12  // id 20
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 57
+        y        : 194
+        w        : 197
+        h        : 54
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : ""
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            t12.pco=65504
+            q12.picc=30
+        Touch Release Event
+            //printh 5A A5
+            //printh 06
+            //printh 83
+            //printh 21 99
+            //printh 01
+            //printh 00 03
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 9,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            t12.pco=65535
+            q12.picc=1
+
+Text t13  // id 21
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 57
+        y        : 261
+        w        : 197
+        h        : 54
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : ""
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            t13.pco=65504
+            q13.picc=30
+        Touch Release Event
+            //printh 5A A5
+            //printh 06
+            //printh 83
+            //printh 21 99
+            //printh 01
+            //printh 00 04
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 10,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            t13.pco=65535
+            q13.picc=1
+
+Text t14  // id 22
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 57
+        y        : 327
+        w        : 197
+        h        : 54
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : ""
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            t14.pco=65504
+            q14.picc=30
+        Touch Release Event
+            //printh 5A A5
+            //printh 06
+            //printh 83
+            //printh 21 99
+            //printh 01
+            //printh 00 05
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 11,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            t14.pco=65535
+            q14.picc=1

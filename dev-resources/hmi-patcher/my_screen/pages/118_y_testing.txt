@@ -1,0 +1,243 @@
+Page y_testing  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 2
+        bco      : 65535  // #FFFFFF
+        pic      : 325
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+            }
+            t0.font=0
+            t1.font=0
+            if(langue==0)
+            {
+              t0.font=1
+              t1.font=1
+              t0.txt="振纹优化"
+              t1.txt="Y轴振动检测中，请勿触碰打印机"
+            }else if(langue==1)
+            {
+              t0.txt="Input shaper"
+              t1.txt="During the Y-axis vibration detection, please do not touch the printer"
+            }else if(langue==2)
+            {
+              t0.txt="Conformación de entrada"
+              t1.txt="Durante la detección de vibración del eje Y, no toque la impresora"
+            }else if(langue==3)
+            {
+              t0.txt="Mise en forme d'entrée"
+              t1.txt="Pendant la détection des vibrations de l'axe Y, veuillez ne pas toucher l'imprimante"
+            }else if(langue==4)
+            {
+              t0.txt="Modellazione dell'input"
+              t1.txt="Durante il rilevamento delle vibrazioni sull'asse Y, non toccare la stampante"
+            }else if(langue==5)
+            {
+              t0.txt="Формирование ввода"
+              t1.txt="Во время обнаружения вибрации по оси Y не прикасайтесь к принтеру."
+            }else if(langue==6)
+            {
+              t0.txt="Eingabegestaltung"
+              t1.txt="Bitte berühren Sie den Drucker während der Y-Achsen-Vibrationserkennung nicht"
+            }else if(langue==7)
+            {
+              t0.font=1
+              t1.font=1
+              t0.txt="入力整形"
+              t1.txt="Y軸振動検出中はプリンターに触れないでください"
+            }
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Text t0  // id 1
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 28
+        y        : 2
+        w        : 219
+        h        : 39
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "振纹优化"
+        txt_maxl : 128
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Hotspot m0  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : -1
+        y        : 0
+        w        : 54
+        h        : 41
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t1  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 17
+        y        : 213
+        w        : 238
+        h        : 133
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "Y轴振动检测中，请勿触碰打印机"
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Timer tm_rest  // id 4
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }
+
+Gmov gm0  // id 5
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 124
+        y        : 177
+        w        : 34
+        h        : 34
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        from     : 0
+        vid      : 2
+        path     : ""
+        path_m   : 255
+        en       : 1
+        loop     : 1
+        dis      : 100
+        tim      : 0
+        stim     : 0
+        qty      : 0
+        molloc_s : 12000
+        molloc   : 12000

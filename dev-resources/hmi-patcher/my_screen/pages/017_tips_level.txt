@@ -1,0 +1,284 @@
+Page tips_level  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 0
+        bco      : 65535  // #FFFFFF
+        pic      : 44
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+            }
+            t1.font=0
+            t2.font=0
+            t3.font=0
+            if(langue==0)
+            {
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t1.txt="是否校准平台"
+              t2.txt="确认"
+              t3.txt="取消"
+            }else if(langue==1)
+            {
+              t1.txt="Calibrate the bed?"
+              t2.txt="Confirm"
+              t3.txt="Cancel"
+            }else if(langue==2)
+            {
+              t1.txt="¿Está calibrada la plataforma?"
+              t2.txt="Confirmar"
+              t3.txt="Cancelar"
+            }else if(langue==3)
+            {
+              t1.txt="La plateforme est-elle calibrée ?"
+              t2.txt="Confirmer"
+              t3.txt="Annuler"
+            }else if(langue==4)
+            {
+              t1.txt="Calibrare il letto?"
+              t2.txt="Conferma"
+              t3.txt="Annulla"
+            }else if(langue==5)
+            {
+              t1.txt="Откалибровать кровать?"
+              t2.txt="Подтверждать"
+              t3.txt="Отмена"
+            }else if(langue==6)
+            {
+              t1.txt="Die Plattform kalibriert?"
+              t2.txt="Bestätigen"
+              t3.txt="Stornieren"
+            }else if(langue==7)
+            {
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t1.txt="プラットフォームをキャリブレーションしますか？"
+              t2.txt="確認"
+              t3.txt="キャンセル"
+            }
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Picture p0  // id 1
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 10
+        y        : 80
+        w        : 253
+        h        : 313
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 49
+
+Text t1  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 9
+        y        : 147
+        w        : 250
+        h        : 167
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "是否校准平台"
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Text t2  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 30
+        y        : 321
+        w        : 101
+        h        : 45
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "确认"
+        txt_maxl : 32
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t3  // id 4
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 144
+        y        : 322
+        w        : 96
+        h        : 44
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "取消"
+        txt_maxl : 32
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Timer tm_rest  // id 5
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }

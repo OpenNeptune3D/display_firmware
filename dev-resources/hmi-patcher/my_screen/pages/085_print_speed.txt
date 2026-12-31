@@ -1,0 +1,304 @@
+Page print_speed  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 2
+        bco      : 65535  // #FFFFFF
+        pic      : 65535
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+            }
+            t0.font=0
+            if(langue==0)
+            {
+              t0.font=1
+              t0.txt="移动速度"
+            }else if(langue==1)
+            {
+              t0.txt="Movement speed"
+            }else if(langue==2)
+            {
+              t0.txt="Velocidad de movimiento"
+            }else if(langue==3)
+            {
+              t0.txt="Vitesse de déplacement"
+            }else if(langue==4)
+            {
+              t0.txt="Velocità di movimento"
+            }else if(langue==5)
+            {
+              t0.txt="Скорость перемещения "
+            }else if(langue==6)
+            {
+              t0.txt="Bewegungsgeschwindigkeit"
+            }else if(langue==7)
+            {
+              t0.font=1
+              t0.txt="移動速度"
+            }
+
+Picture p0  // id 1
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 50
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 202
+    Events
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Crop Picture q0  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 15
+        y        : 162
+        w        : 245
+        h        : 108
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 201
+
+Slider h0  // id 3
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 35
+        y        : 205
+        w        : 204
+        h        : 25
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        mode     : 0
+        sta      : 1
+        psta     : 0
+        wid      : 255
+        hig      : 255
+        dis      : 100
+        pic      : 65535
+        picc     : 65535
+        bco      : 10665  // #29344A
+        pic1     : 65535
+        picc1    : 65535
+        bco1     : 44474  // #ADB6D6
+        pic2     : 65535
+        pco      : 4325   // #101C29
+        val      : 50
+        maxval   : 500
+        minval   : 10
+        ch       : 25
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            if(en_beep==1)
+            {
+              beep 50
+            }
+        Touch Release Event
+            n0.val=h0.val
+            prints 0x69,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1 // 控件号
+            prints h0.val,2 // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+        Touch Move Event
+            n0.val=h0.val
+            prints 0x69,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1 // 控件号
+            prints h0.val,2 // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t0  // id 4
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 27
+        y        : 177
+        w        : 216
+        h        : 31
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "移动速度"
+        txt_maxl : 128
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Text t1  // id 5
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 143
+        y        : 232
+        w        : 44
+        h        : 25
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "%"
+        txt_maxl : 128
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Number n0  // id 6
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 99
+        y        : 232
+        w        : 42
+        h        : 24
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 2
+        ycen     : 1
+        val      : 50
+        lenth    : 0
+        format   : 0
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Timer tm_rest  // id 7
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }

@@ -1,0 +1,731 @@
+Page filamentresume  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 2
+        bco      : 65535  // #FFFFFF
+        pic      : 91
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+            }
+            t1.font=0
+            t2.font=0
+            t3.font=0
+            t5.font=0
+            t6.font=0
+            t7.font=0
+            if(langue==0)
+            {
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t5.font=1
+              t6.font=1
+              t7.font=1
+              t1.txt="更换耗材后点继续开始打印"
+              t2.txt="恢复"
+              t3.txt="停止"
+              t5.txt="进料"
+              t6.txt="退料"
+              t7.txt="停止"
+            }else if(langue==1)
+            {
+              t1.txt=" After replacing the filament, \rclick Continue to start to print"
+              t2.txt="Continue"
+              t3.txt="Stop"
+              t5.txt="Load"
+              t6.txt="Unload"
+              t7.txt="Stop"
+            }else if(langue==2)
+            {
+              t1.txt="Después de reemplazar el filamento, haga clic en Continuar para comenzar a imprimir"
+              t2.txt="Currículum"
+              t3.txt="Detenerse"
+              t5.txt="Cargar"
+              t6.txt="descargar"
+              t7.txt="detenerse"
+            }else if(langue==3)
+            {
+              t1.txt="Après avoir remplacé le filament, cliquez sur Continuer pour lancer l'impression"
+              t2.txt="Reprendre"
+              t3.txt="Arrêter"
+              t5.txt="Charge"
+              t6.txt="Décharger"
+              t7.txt="Arrêter"
+            }else if(langue==4)
+            {
+              t1.txt="Dopo aver sostituito il filamento, fare clic su Continua per avviare la stampa"
+              t2.txt="Riprendi"
+              t3.txt="Ferma"
+              t5.txt="Carico"
+              t6.txt="Scaricare"
+              t7.txt="Ferma"
+            }else if(langue==5)
+            {
+              t1.txt="После замены нити нажмите «Продолжить», чтобы начать печать"
+              t2.txt="Продолжать"
+              t3.txt="Останавливаться"
+              t5.txt="Нагрузка"
+              t6.txt="Разгрузить"
+              t7.txt="Останавливаться"
+            }else if(langue==6)
+            {
+              t1.txt="Klicken Sie nach dem Filamentwechsel auf „Weiter“, um den Druck zu starten"
+              t2.txt="Fortsetzen"
+              t3.txt="Stoppen"
+              t5.txt="Belastung"
+              t6.txt="Entladen"
+              t7.txt="Stoppen"
+            }else if(langue==7)
+            {
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t5.font=1
+              t6.font=1
+              t7.font=1
+              t1.txt="フィラメントを交換したら、「続行」をクリックして印刷を開始します"
+              t2.txt="再開"
+              t3.txt="停止"
+              t5.txt="ロード"
+              t6.txt="アンロード"
+              t7.txt="停止"
+            }
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Button b3  // id 1
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 13
+        y        : 405
+        w        : 121
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        pic      : 65535
+        picc     : 91
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 92
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 100
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 3,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Button b4  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 135
+        y        : 405
+        w        : 121
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        pic      : 65535
+        picc     : 91
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 92
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 100
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 4,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Button b2  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 75
+        y        : 290
+        w        : 121
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        pic      : 65535
+        picc     : 91
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 92
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 100
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 2,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Button b1  // id 4
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 136
+        y        : 226
+        w        : 121
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        pic      : 65535
+        picc     : 91
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 92
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 100
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Button b0  // id 5
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 11
+        y        : 226
+        w        : 121
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        pic      : 65535
+        picc     : 91
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 92
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 100
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t2  // id 6
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 29
+        y        : 415
+        w        : 67
+        h        : 43
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "继续"
+        txt_maxl : 32
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b3,1
+        Touch Release Event
+            click b3,0
+
+Text t3  // id 7
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 160
+        y        : 403
+        w        : 59
+        h        : 62
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "停止"
+        txt_maxl : 32
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b4,1
+        Touch Release Event
+            click b4,0
+
+Text nozzletemp  // id 8
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 97
+        y        : 367
+        w        : 90
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "200/200"
+        txt_maxl : 20
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Text t1  // id 9
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 6
+        y        : 148
+        w        : 261
+        h        : 73
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 2
+        pw       : 0
+        txt      : " After replacing the filament, \r\nclick Continue to start to print"
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Text t5  // id 10
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 58
+        y        : 232
+        w        : 59
+        h        : 55
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "进丝"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b0,1
+        Touch Release Event
+            click b0,0
+
+Text t6  // id 11
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 195
+        y        : 233
+        w        : 56
+        h        : 55
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "退丝"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b1,1
+        Touch Release Event
+            click b1,0
+
+Timer tm1  // id 12
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 50
+        en       : 1
+    Events
+        Timer Event
+            //filamentresume.nozzletemp.txt=main.nozzletemp.txt
+
+Text t7  // id 13
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 90
+        y        : 296
+        w        : 92
+        h        : 50
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "停止"
+        txt_maxl : 32
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b2,1
+        Touch Release Event
+            click b2,0
+
+Timer tm_rest  // id 14
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }

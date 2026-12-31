@@ -1,0 +1,1476 @@
+Page keybdB  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 0
+        bco      : 0      // #000000
+        pic      : 65535
+    Events
+        Preinitialize Event
+            //���ô�ҳ֮ǰ���ȶԴ�ҳ��loadpageid.val��loadcmpid.val��ֵ�Ϳ����ˣ��������߼���ҳ���Զ�ʵ��
+            //loadpageid.val��ʾ����ҳ��ҳ��ID,loadcmpid.val��ʾ����ҳ�Ŀؼ�ID
+            if(p[loadpageid.val].b[loadcmpid.val].type==54)
+            {
+              covx p[loadpageid.val].b[loadcmpid.val].val,input.txt,0,0
+              inputlenth.val=input.txt_maxl
+            }else if(p[loadpageid.val].b[loadcmpid.val].type==59)
+            {
+              inputlenth.val=p[loadpageid.val].b[loadcmpid.val].val
+              if(inputlenth.val<0)
+              {
+                inputlenth.val*=-1
+                input.txt="-"
+              }else
+              {
+                input.txt=""
+              }
+              temp.val=1
+              for(temp2.val=0;temp2.val<p[loadpageid.val].b[loadcmpid.val].vvs1;temp2.val++)
+              {
+                temp.val*=10
+              }
+              temp2.val=inputlenth.val/temp.val//�õ�����λ
+              cov temp2.val,tempstr.txt,0
+              input.txt+=tempstr.txt+"."
+              temp2.val=temp2.val*temp.val-inputlenth.val//�õ�С��λ
+              if(temp2.val<0)
+              {
+                temp2.val*=-1
+              }
+              covx temp2.val,tempstr.txt,p[loadpageid.val].b[loadcmpid.val].vvs1,0
+              input.txt+=tempstr.txt
+              inputlenth.val=24
+            }else
+            {
+              input.txt=p[loadpageid.val].b[loadcmpid.val].txt
+              inputlenth.val=p[loadpageid.val].b[loadcmpid.val].txt_maxl
+              if(p[loadpageid.val].b[loadcmpid.val].type==116)
+              {
+                show.pw=p[loadpageid.val].b[loadcmpid.val].pw
+              }
+            }
+            show.txt=input.txt
+        Page Exit Event
+            if(loadpageid.val==6)
+            {
+              if(keybod_set==0)
+              {
+                covx pretemp.nozzle.txt,pretemp.va0.val,0,0
+                if(pretemp.va0.val>0)
+                {
+                  if(pretemp.va0.val>=300)
+                  {
+                    pretemp.va0.val=300
+                    pretemp.nozzle.txt="300"
+                  }else if(pretemp.va0.val<=25)
+                  {
+                    pretemp.va0.val=pretemp.va2.val
+                    covx pretemp.va0.val,pretemp.nozzle.txt,0,0
+                  }
+                  prints 113,1
+                  prints loadpageid.val,1
+                  prints keybod_set,1
+                  prints pretemp.va0.val,2
+                }
+              }else if(keybod_set==1)
+              {
+                covx pretemp.bed.txt,pretemp.va1.val,0,0
+                if(pretemp.va1.val>0)
+                {
+                  if(pretemp.va1.val>=110)
+                  {
+                    pretemp.va1.val=110
+                    pretemp.bed.txt="110"
+                  }else if(pretemp.va1.val<=25)
+                  {
+                    pretemp.va1.val=pretemp.va2.val
+                    covx pretemp.va1.val,pretemp.bed.txt,0,0
+                  }
+                  prints 113,1
+                  prints loadpageid.val,1
+                  prints keybod_set,1
+                  prints pretemp.va1.val,2
+                }
+              }else if(keybod_set==10)
+              {
+                covx pretemp.hot_bed.txt,pretemp.va3.val,0,0
+                if(pretemp.va3.val>0)
+                {
+                  if(pretemp.va3.val>110)
+                  {
+                    pretemp.va3.val=110
+                    pretemp.hot_bed.txt="110"
+                  }else if(pretemp.va3.val<25)
+                  {
+                    pretemp.va3.val=25
+                    pretemp.hot_bed.txt="25"
+                  }
+                  prints 113,1
+                  prints loadpageid.val,1
+                  prints keybod_set,1
+                  prints pretemp.va3.val,2
+                }
+              }
+            }else if(loadpageid.val==9)
+            {
+              if(keybod_set==2)
+              {
+                covx prefilament.filamentlength.txt,prefilament.va0.val,0,0
+                if(prefilament.va0.val>=300)
+                {
+                  prefilament.va0.val=300
+                  prefilament.filamentlength.txt="300"
+                }else if(prefilament.va0.val<10)
+                {
+                  prefilament.va0.val=prefilament.va2.val
+                  covx prefilament.va0.val,prefilament.filamentlength.txt,0,0
+                }
+                prints 113,1
+                prints loadpageid.val,1
+                prints keybod_set,1
+                prints prefilament.va0.val,2
+              }else if(keybod_set==3)
+              {
+                covx prefilament.filamentspeed.txt,prefilament.va1.val,0,0
+                if(prefilament.va1.val>=360)
+                {
+                  prefilament.va1.val=360
+                  prefilament.filamentspeed.txt="360"
+                }else if(prefilament.va1.val<10)
+                {
+                  prefilament.va1.val=prefilament.va2.val
+                  covx prefilament.va1.val,prefilament.filamentspeed.txt,0,0
+                }
+                prints 113,1
+                prints loadpageid.val,1
+                prints keybod_set,1
+                prints prefilament.va1.val,2
+              }
+            }else if(loadpageid.val==30)
+            {
+              if(keybod_set==11)
+              {
+                covx adjustzoffset.hot_bed.txt,adjustzoffset.va3.val,0,0
+                prints 113,1
+                prints loadpageid.val,1
+                prints keybod_set,1
+                prints adjustzoffset.va3.val,2
+              }
+            }else if(loadpageid.val==95)
+            {
+              if(keybod_set==0)
+              {
+                covx pretemp_2.nozzle.txt,pretemp_2.va0.val,0,0
+                if(pretemp_2.va0.val>=300)
+                {
+                  pretemp_2.va0.val=300
+                  pretemp_2.nozzle.txt="300"
+                }else if(pretemp_2.va0.val<=25)
+                {
+                  pretemp_2.va0.val=pretemp_2.va2.val
+                  covx pretemp_2.va0.val,pretemp_2.nozzle.txt,0,0
+                }
+                prints 113,1
+                prints loadpageid.val,1
+                prints keybod_set,1
+                prints pretemp_2.va0.val,2
+              }else if(keybod_set==1)
+              {
+                covx pretemp_2.bed.txt,pretemp_2.va1.val,0,0
+                if(pretemp_2.va1.val>=110)
+                {
+                  pretemp_2.va1.val=110
+                  pretemp_2.bed.txt="110"
+                }else if(pretemp_2.va1.val<=25)
+                {
+                  pretemp_2.va1.val=pretemp_2.va2.val
+                  covx pretemp_2.va1.val,pretemp_2.bed.txt,0,0
+                }
+                prints 113,1
+                prints loadpageid.val,1
+                prints keybod_set,1
+                prints pretemp_2.va1.val,2
+              }
+            }
+
+Picture p100  // id 1
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 223
+        w        : 272
+        h        : 259
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 85
+
+Crop Picture q1  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 7
+        y        : 390
+        w        : 62
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q0  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 4
+        y        : 433
+        w        : 133
+        h        : 45
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q13  // id 4
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 205
+        y        : 345
+        w        : 65
+        h        : 42
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q2  // id 5
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 76
+        y        : 389
+        w        : 61
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q4  // id 6
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 7
+        y        : 346
+        w        : 60
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q5  // id 7
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 75
+        y        : 346
+        w        : 60
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q6  // id 8
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 141
+        y        : 345
+        w        : 60
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q7  // id 9
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 7
+        y        : 301
+        w        : 60
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q8  // id 10
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 73
+        y        : 301
+        w        : 60
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q9  // id 11
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 141
+        y        : 300
+        w        : 60
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q10  // id 12
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 205
+        y        : 390
+        w        : 65
+        h        : 85
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q11  // id 13
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 205
+        y        : 345
+        w        : 65
+        h        : 42
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Crop Picture q12  // id 14
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 205
+        y        : 302
+        w        : 65
+        h        : 41
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Text t100  // id 15
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 1
+        y        : 253
+        w        : 270
+        h        : 226
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        key      : 255
+        borderc  : 7583   // #18B2FF
+        borderw  : 2
+        font     : 0
+        bco      : 14823  // #393C39
+        picc     : 65535
+        pic      : 65535
+        pco      : 0      // #000000
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : ""
+        txt_maxl : 0
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Text show  // id 16
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 13
+        y        : 262
+        w        : 250
+        h        : 32
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 2
+        key      : 255
+        borderc  : 1055   // #0082FF
+        borderw  : 2
+        font     : 0
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 2
+        ycen     : 1
+        pw       : 0
+        txt      : ""
+        txt_maxl : 24
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Button b210  // id 17
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 210
+        y        : 394
+        w        : 53
+        h        : 80
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 6
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q10.picc=136
+        Touch Release Event
+            if(p[loadpageid.val].b[loadcmpid.val].type==54)
+            {
+              covx input.txt,p[loadpageid.val].b[loadcmpid.val].val,0,0
+            }else if(p[loadpageid.val].b[loadcmpid.val].type==59)
+            {
+              covx input.txt,temp.val,0,0
+              if(temp.val<0)
+              {
+                temp.val*=-1
+              }
+              for(temp2.val=0;temp2.val<p[loadpageid.val].b[loadcmpid.val].vvs1;temp2.val++)
+              {
+                temp.val*=10
+              }
+              p[loadpageid.val].b[loadcmpid.val].val=temp.val
+              strlen input.txt,temp.val
+              temp.val--
+              while(temp.val>=0)
+              {
+                substr input.txt,tempstr.txt,temp.val,1
+                if(tempstr.txt==".")
+                {
+                  substr input.txt,tempstr.txt,temp.val+1,p[loadpageid.val].b[loadcmpid.val].vvs1
+                  covx tempstr.txt,temp2.val,0,0
+                  strlen tempstr.txt,temp.val
+                  while(temp.val<p[loadpageid.val].b[loadcmpid.val].vvs1)
+                  {
+                    temp2.val*=10
+                    temp.val++
+                  }
+                  p[loadpageid.val].b[loadcmpid.val].val+=temp2.val
+                  temp.val=-1
+                }
+                temp.val--
+              }
+              substr input.txt,tempstr.txt,0,1
+              if(tempstr.txt=="-")
+              {
+                p[loadpageid.val].b[loadcmpid.val].val*=-1
+              }
+            }else
+            {
+              p[loadpageid.val].b[loadcmpid.val].txt=input.txt
+            }
+            q10.picc=137
+            page loadpageid.val
+
+Button b1  // id 18
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 7
+        y        : 391
+        w        : 60
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 4968   // #106D42
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "1"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q1.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b1.txt
+              show.txt=input.txt
+            }
+            q1.picc=137
+
+Button b2  // id 19
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 77
+        y        : 391
+        w        : 61
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 4968   // #106D42
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "2"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q2.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b2.txt
+              show.txt=input.txt
+            }
+            q2.picc=137
+
+Button b4  // id 20
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 8
+        y        : 347
+        w        : 62
+        h        : 41
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "4"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q4.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b4.txt
+              show.txt=input.txt
+            }
+            q4.picc=137
+
+Button b5  // id 21
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 76
+        y        : 350
+        w        : 60
+        h        : 35
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "5"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q5.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b5.txt
+              show.txt=input.txt
+            }
+            q5.picc=137
+
+Button b6  // id 22
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 140
+        y        : 345
+        w        : 63
+        h        : 43
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "6"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q6.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b6.txt
+              show.txt=input.txt
+            }
+            q6.picc=137
+
+Button b7  // id 23
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 7
+        y        : 302
+        w        : 63
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "7"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q7.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b7.txt
+              show.txt=input.txt
+            }
+            q7.picc=137
+
+Button b8  // id 24
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 76
+        y        : 302
+        w        : 60
+        h        : 42
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "8"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q8.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b8.txt
+              show.txt=input.txt
+            }
+            q8.picc=137
+
+Button b200  // id 25
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 203
+        y        : 304
+        w        : 60
+        h        : 36
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 6
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q12.picc=136
+        Touch Release Event
+            q12.picc=137
+            input.txt-=1
+            show.txt=input.txt
+
+Button b9  // id 26
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 142
+        y        : 302
+        w        : 61
+        h        : 42
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "9"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q9.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b9.txt
+              show.txt=input.txt
+            }
+            q9.picc=137
+
+Variable loadpageid  // id 27
+    Attributes
+        vscope   : 1
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Timer tm0  // id 28
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 500
+        en       : 1
+    Events
+        Timer Event
+            if(tm0.tim==500)
+            {
+              tm0.tim=450
+              show.txt=input.txt+"|"
+            }else
+            {
+              tm0.tim=500
+              show.txt=input.txt
+            }
+
+Variable loadcmpid  // id 29
+    Attributes
+        vscope   : 1
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Variable input  // id 30
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 1
+        txt      : ""
+        txt_maxl : 14
+        val      : 0
+
+Variable temp  // id 31
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Variable inputlenth  // id 32
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Button b251  // id 33
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 204
+        y        : 347
+        w        : 59
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 63488  // #FF0000
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 10
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q11.picc=136
+        Touch Release Event
+            q11.picc=137
+            page loadpageid.val
+
+Variable tempstr  // id 34
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 1
+        txt      : ""
+        txt_maxl : 20
+        val      : 0
+
+Variable temp2  // id 35
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Button b10  // id 36
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 221
+        y        : 222
+        w        : 50
+        h        : 32
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 63488  // #FF0000
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 10
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+        Touch Release Event
+            page loadpageid.val
+
+Button b0  // id 37
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 5
+        y        : 435
+        w        : 127
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "0"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q0.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b0.txt
+              show.txt=input.txt
+            }
+            q0.picc=137
+
+Crop Picture q3  // id 38
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 135
+        y        : 390
+        w        : 63
+        h        : 41
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 137
+
+Button b3  // id 39
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 140
+        y        : 393
+        w        : 56
+        h        : 36
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 1
+        borderc  : 7583   // #18B2FF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 65535
+        bco      : 14823  // #393C39
+        pic2     : 65535
+        picc2    : 65535
+        bco2     : 32799  // #8400FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "3"
+        txt_maxl : 1
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            q3.picc=136
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b3.txt
+              show.txt=input.txt
+            }
+            q3.picc=137

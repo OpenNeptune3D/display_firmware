@@ -1,3 +1,3 @@
 Different Ui Themes that can add more features, change the layout, etc.
 
-Themes can modify any file on your system and may be malicious. Always check the Config.json file to see what it modifies.
+Installing a theme flashes its TFT file to the screen and sets `display_type` in display_connector.cfg. Themes do not install any scripts. The Config.json file only describes the theme.

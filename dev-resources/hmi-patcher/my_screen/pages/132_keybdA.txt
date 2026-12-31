@@ -1,0 +1,2882 @@
+Page keybdA  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 0
+        bco      : 33808  // #848284
+        pic      : 349
+    Events
+        Preinitialize Event
+            click refshow,0
+            input.txt=""
+            show.txt=""
+            b220_flag.val=1
+            click refshow,0
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Crop Picture q0  // id 1
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 211
+        w        : 272
+        h        : 269
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 349
+
+Button b0  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 3
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "q"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b0.txt
+              show.txt=input.txt
+            }
+
+Button b210  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 182
+        y        : 441
+        w        : 90
+        h        : 39
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "OK"
+        txt_maxl : 6
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x70,1
+            prints dp,1
+            prints wifi_index,1
+            prints input.txt,0
+            //if(wifi_index==1)
+            //{
+            //
+            //}
+            //else if(wifi_index==2)
+            //{
+            //
+            //}
+            //else if(wifi_index==3)
+            //{
+            //
+            //}
+            //else if(wifi_index==4)
+            //{
+            //
+            //}
+            //else if(wifi_index==5)
+            //{
+            //
+            //}
+            //else if(wifi_index==6)
+            //{
+            //
+            //}
+            //else if(wifi_index==7)
+            //{
+            //
+            //}
+
+Button b1  // id 4
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 30
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "w"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b1.txt
+              show.txt=input.txt
+            }
+
+Button b2  // id 5
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 57
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "e"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b2.txt
+              show.txt=input.txt
+            }
+
+Button b3  // id 6
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 83
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "r"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b3.txt
+              show.txt=input.txt
+            }
+
+Button b4  // id 7
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 109
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "t"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b4.txt
+              show.txt=input.txt
+            }
+
+Button b5  // id 8
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 136
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "y"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b5.txt
+              show.txt=input.txt
+            }
+
+Button b6  // id 9
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 163
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "u"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b6.txt
+              show.txt=input.txt
+            }
+
+Button b7  // id 10
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 190
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "i"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b7.txt
+              show.txt=input.txt
+            }
+
+Button b8  // id 11
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 217
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "o"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b8.txt
+              show.txt=input.txt
+            }
+
+Button b200  // id 12
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 229
+        y        : 400
+        w        : 42
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 0
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            input.txt-=1
+            show.txt=input.txt
+
+Button b20  // id 13
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 17
+        y        : 362
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "a"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b20.txt
+              show.txt=input.txt
+            }
+
+Button b21  // id 14
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 43
+        y        : 362
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "s"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b21.txt
+              show.txt=input.txt
+            }
+
+Button b22  // id 15
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 70
+        y        : 362
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "d"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b22.txt
+              show.txt=input.txt
+            }
+
+Button b23  // id 16
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 97
+        y        : 362
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "f"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b23.txt
+              show.txt=input.txt
+            }
+
+Button b24  // id 17
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 123
+        y        : 362
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "g"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b24.txt
+              show.txt=input.txt
+            }
+
+Button b25  // id 18
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 149
+        y        : 362
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "h"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b25.txt
+              show.txt=input.txt
+            }
+
+Button b26  // id 19
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 176
+        y        : 362
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "j"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b26.txt
+              show.txt=input.txt
+            }
+
+Button b27  // id 20
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 202
+        y        : 362
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "k"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b27.txt
+              show.txt=input.txt
+            }
+
+Button b28  // id 21
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 230
+        y        : 362
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "l"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b28.txt
+              show.txt=input.txt
+            }
+
+Button b220  // id 22
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 1
+        y        : 401
+        w        : 40
+        h        : 39
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 1
+        font     : 0
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            if(b220_flag.val==1)
+            {
+              b220_flag.val=0
+              b220.picc=350
+            }else
+            {
+              b220_flag.val=1
+              b220.picc=349
+            }
+            click refshow,0
+            click refshow,0
+            click refshow,0
+
+Button b40  // id 23
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 43
+        y        : 402
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "z"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b40.txt
+              show.txt=input.txt
+            }
+
+Button b41  // id 24
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 69
+        y        : 402
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "x"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b41.txt
+              show.txt=input.txt
+            }
+
+Button b42  // id 25
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 96
+        y        : 402
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "c"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b42.txt
+              show.txt=input.txt
+            }
+
+Button b43  // id 26
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 122
+        y        : 402
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "v"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b43.txt
+              show.txt=input.txt
+            }
+
+Button b44  // id 27
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 149
+        y        : 402
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "b"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b44.txt
+              show.txt=input.txt
+            }
+
+Button b45  // id 28
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 176
+        y        : 402
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "n"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b45.txt
+              show.txt=input.txt
+            }
+
+Button b46  // id 29
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 202
+        y        : 401
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "m"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b46.txt
+              show.txt=input.txt
+            }
+
+Button b240  // id 30
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 3
+        y        : 440
+        w        : 47
+        h        : 37
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 1
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "."
+        txt_maxl : 6
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            if(b0.txt=="q"||b0.txt=="Q")
+            {
+              click m0,0
+            }else
+            {
+              click refshow,0
+              //  click m0,0
+            }
+
+Button b242  // id 31
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 51
+        y        : 440
+        w        : 131
+        h        : 40
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "space"
+        txt_maxl : 100
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=" "
+              show.txt=input.txt
+            }
+
+Hotspot refshow  // id 32
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : -64
+        y        : 140
+        w        : 39
+        h        : 41
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Release Event
+            if(b220_flag.val==1)//lower
+            {
+              b0.txt="q"
+              b1.txt="w"
+              b2.txt="e"
+              b3.txt="r"
+              b4.txt="t"
+              b5.txt="y"
+              b6.txt="u"
+              b7.txt="i"
+              b8.txt="o"
+              b9.txt="p"
+              b20.txt="a"
+              b21.txt="s"
+              b22.txt="d"
+              b23.txt="f"
+              b24.txt="g"
+              b25.txt="h"
+              b26.txt="j"
+              b27.txt="k"
+              b28.txt="l"
+              b40.txt="z"
+              b41.txt="x"
+              b42.txt="c"
+              b43.txt="v"
+              b44.txt="b"
+              b45.txt="n"
+              b46.txt="m"
+            }else //upper
+            {
+              b0.txt="Q"
+              b1.txt="W"
+              b2.txt="E"
+              b3.txt="R"
+              b4.txt="T"
+              b5.txt="Y"
+              b6.txt="U"
+              b7.txt="I"
+              b8.txt="O"
+              b9.txt="P"
+              b20.txt="A"
+              b21.txt="S"
+              b22.txt="D"
+              b23.txt="F"
+              b24.txt="G"
+              b25.txt="H"
+              b26.txt="J"
+              b27.txt="K"
+              b28.txt="L"
+              b40.txt="Z"
+              b41.txt="X"
+              b42.txt="C"
+              b43.txt="V"
+              b44.txt="B"
+              b45.txt="N"
+              b46.txt="M"
+            }
+            b10.txt="1"
+            b11.txt="2"
+            b12.txt="3"
+            b13.txt="4"
+            b14.txt="5"
+            b15.txt="6"
+            b16.txt="7"
+            b17.txt="8"
+            b18.txt="9"
+            b19.txt="0"
+
+Timer tm0  // id 33
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 500
+        en       : 1
+    Events
+        Timer Event
+            if(tm0.tim==500)
+            {
+              tm0.tim=450
+              show.txt=input.txt+"|"
+            }else
+            {
+              tm0.tim=500
+              show.txt=input.txt
+            }
+
+Variable input  // id 34
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 1
+        txt      : ""
+        txt_maxl : 32
+        val      : 0
+
+Text show  // id 35
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 15
+        y        : 246
+        w        : 249
+        h        : 32
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 2
+        key      : 255
+        borderc  : 64520  // #FF8242
+        borderw  : 1
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : ""
+        txt_maxl : 32
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Variable temp  // id 36
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Variable inputlenth  // id 37
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 30
+
+Button b9  // id 38
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 243
+        y        : 322
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "p"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b9.txt
+              show.txt=input.txt
+            }
+
+Button b10  // id 39
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 3
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "1"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b10.txt
+              show.txt=input.txt
+            }
+
+Button b11  // id 40
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 30
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "2"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b11.txt
+              show.txt=input.txt
+            }
+
+Button b12  // id 41
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 57
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "3"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b12.txt
+              show.txt=input.txt
+            }
+
+Button b13  // id 42
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 83
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "4"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b13.txt
+              show.txt=input.txt
+            }
+
+Button b14  // id 43
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 109
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "5"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b14.txt
+              show.txt=input.txt
+            }
+
+Button b15  // id 44
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 136
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "6"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b15.txt
+              show.txt=input.txt
+            }
+
+Button b16  // id 45
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 163
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "7"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b16.txt
+              show.txt=input.txt
+            }
+
+Button b17  // id 46
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 190
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "8"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b17.txt
+              show.txt=input.txt
+            }
+
+Button b18  // id 47
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 217
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "9"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b18.txt
+              show.txt=input.txt
+            }
+
+Button b19  // id 48
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 243
+        y        : 281
+        w        : 26
+        h        : 38
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 1
+        borderc  : 65535  // #FFFFFF
+        borderw  : 0
+        font     : 1
+        pic      : 65535
+        picc     : 349
+        bco      : 65535  // #FFFFFF
+        pic2     : 65535
+        picc2    : 350
+        bco2     : 1055   // #0082FF
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "0"
+        txt_maxl : 3
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            btlen input.txt,temp.val
+            if(temp.val<inputlenth.val)
+            {
+              input.txt+=b19.txt
+              show.txt=input.txt
+            }
+
+Text t0  // id 49
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 13
+        y        : 215
+        w        : 209
+        h        : 32
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 2
+        key      : 255
+        borderc  : 64520  // #FF8242
+        borderw  : 1
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "wifi_name"
+        txt_maxl : 32
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Variable b220_flag  // id 50
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Hotspot m0  // id 51
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : -66
+        y        : 197
+        w        : 39
+        h        : 41
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Release Event
+            if(b0.txt=="q"||b0.txt=="Q")
+            {
+              b10.txt="%"
+              b11.txt="÷"
+              b12.txt="×"
+              b13.txt="|"
+              b14.txt="<"
+              b15.txt=">"
+              b16.txt="£"
+              b17.txt="€"
+              b18.txt="…"
+              b19.txt="¢"
+              b0.txt="."
+              b1.txt=","
+              b2.txt="?"
+              b3.txt="!"
+              b4.txt=":"
+              b5.txt="、"
+              b6.txt="*"
+              b7.txt="&"
+              b8.txt="#"
+              b9.txt="@"
+              b20.txt=";"
+              b21.txt="+"
+              b22.txt="-"
+              b23.txt="/"
+              b24.txt="\\"
+              b25.txt="("
+              b26.txt=")"
+              b27.txt="《"
+              b28.txt="》"
+              b40.txt="="
+              b41.txt="~"
+              b42.txt="^"
+              b43.txt="￥"
+              b44.txt="“"
+              b45.txt="”"
+              b46.txt="$"
+            }
+
+Variable b240_flag  // id 52
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 1
+
+Timer tm_rest  // id 53
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }
+
+Hotspot m1  // id 54
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 213
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Hotspot m2  // id 55
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 223
+        y        : 215
+        w        : 46
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾

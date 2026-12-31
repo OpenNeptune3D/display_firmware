@@ -1,0 +1,588 @@
+Page aux2autolevel  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 0
+        bco      : 65535  // #FFFFFF
+        pic      : 65535
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+            }
+            t0.font=0
+            t1.font=0
+            t2.font=0
+            t3.font=0
+            t4.font=0
+            t5.font=0
+            if(langue==0)
+            {
+              t0.font=1
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t4.font=1
+              t5.font=1
+              t0.txt="完成辅助调平"
+              t1.txt="请点击确认进行自动调平"
+              t2.txt="确认"
+              t3.txt="取消"
+              t4.txt="若点击取消"
+              t5.txt="将清除前一次自动调平测量数据"
+            }else if(langue==1)
+            {
+              t0.txt="Auxiliary leveling completed"
+              t1.txt="Press Confirm to auto-leveling\r               immediately"
+              t2.txt="Confirm"
+              t3.txt="Cancel"
+              t4.txt="Press Cancel will"
+              t5.txt="Clear the previous auto-leveling\r          measurement data"
+            }else if(langue==2)
+            {
+              t0.txt="Nivelación auxiliar completada"
+              t1.txt="Nivelación automática inmediatamente?"
+              t2.txt="Confirmar"
+              t3.txt="Cancelar"
+              t4.txt="Si presiona Cancelar se"
+              t5.txt="Borrar los datos de medición de nivelación automática anteriores"
+            }else if(langue==3)
+            {
+              t0.txt="Nivellement auxiliaire terminé"
+              t1.txt="Cette opération déclenchera l'action de retour à zéro s'il faut continuer?"
+              t2.txt="Confirmer"
+              t3.txt="Annuler"
+              t4.txt="Si vous appuyez sur Annuler"
+              t5.txt="Effacer les données de mesure de mise à niveau automatique précédentes"
+            }else if(langue==4)
+            {
+              t0.txt="Livellamento ausiliario completato"
+              t1.txt="Nivellement automatique immédiat?"
+              t2.txt="Conferma"
+              t3.txt="Annulla"
+              t4.txt="Se premi Annulla lo farà"
+              t5.txt="Cancella i precedenti dati di misurazione del livellamento automatico"
+            }else if(langue==5)
+            {
+              t0.txt="Вспомогательное выравнивание завершено"
+              t1.txt="Автоматическое выравнивание немедленно?"
+              t2.txt="Подтверждать"
+              t3.txt="Отмена"
+              t4.txt="Если нажать Отмена"
+              t5.txt="Очистить предыдущие данные измерения автоматического выравнивания"
+            }else if(langue==6)
+            {
+              t0.txt="Hilfsnivellierung abgeschlossen"
+              t1.txt="Sofortige automatische Nivellierung"
+              t2.txt="Bestätigen"
+              t3.txt="Stornieren"
+              t4.txt="Wenn Sie auf Abbrechen drücken"
+              t5.txt="Löschen Sie die vorherigen Messdaten der automatischen Nivellierung"
+            }else if(langue==7)
+            {
+              t0.font=1
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t4.font=1
+              t5.font=1
+              t0.txt="補助レベリング完了"
+              t1.txt="すぐに自動レベリング?"
+              t2.txt="確認"
+              t3.txt="キャンセル"
+              t4.txt="キャンセルをクリックした場合"
+              t5.txt="以前のオートレベリング測定データをクリアする"
+            }
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Picture p0  // id 1
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 10
+        y        : 52
+        w        : 253
+        h        : 313
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 49
+
+Text t0  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 16
+        y        : 120
+        w        : 238
+        h        : 37
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "完成辅助调平\r\n"
+        txt_maxl : 256
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Text t2  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 32
+        y        : 293
+        w        : 95
+        h        : 44
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "确认"
+        txt_maxl : 10
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            //根据机型确定调平点数
+            //if(main.va0.val==1) //Pro
+            //{
+            //  leveling.va1.val=1
+            //  page leveling_36
+            //}else if(main.va0.val==2) //PLUS
+            //{
+            //  leveling.va1.val=2
+            //  page leveling_49
+            //}else if(main.va0.val==3) //MAX
+            //{
+            //  leveling.va1.val=3
+            //page leveling_64
+            //  page leveling_63
+            //}else
+            //{
+            //  page leveling
+            //  leveling.va1.val=1
+            //}
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t1  // id 4
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 16
+        y        : 156
+        w        : 238
+        h        : 50
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "请点击确认进行自动调平"
+        txt_maxl : 256
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Text t3  // id 5
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 146
+        y        : 295
+        w        : 94
+        h        : 43
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "取消"
+        txt_maxl : 10
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            //if(leveling.va1.val==2) //PLUS
+            //{
+            //  aux49_data.x0.val=0
+            //  aux49_data.x1.val=0
+            //  aux49_data.x2.val=0
+            //  aux49_data.x3.val=0
+            //  aux49_data.x4.val=0
+            //  aux49_data.x5.val=5
+            //  aux49_data.x6.val=0
+            //  aux49_data.x7.val=0
+            //  aux49_data.x8.val=0
+            //  aux49_data.x9.val=0
+            //  aux49_data.x10.val=0
+            //  aux49_data.x11.val=0
+            //  aux49_data.x12.val=0
+            //  aux49_data.x13.val=0
+            //  aux49_data.x14.val=0
+            //  aux49_data.x15.val=0
+            //  aux49_data.x16.val=0
+            //  aux49_data.x17.val=0
+            //  aux49_data.x18.val=0
+            //  aux49_data.x19.val=0
+            //  aux49_data.x20.val=0
+            //  aux49_data.x21.val=0
+            //  aux49_data.x22.val=0
+            //  aux49_data.x23.val=0
+            //  aux49_data.x24.val=0
+            //  aux49_data.x25.val=0
+            //  aux49_data.x26.val=0
+            //  aux49_data.x27.val=0
+            //  aux49_data.x28.val=0
+            //  aux49_data.x29.val=0
+            //  aux49_data.x30.val=0
+            //  aux49_data.x31.val=0
+            //  aux49_data.x32.val=0
+            //  aux49_data.x33.val=0
+            //  aux49_data.x34.val=0
+            //  aux49_data.x35.val=0
+            //  aux49_data.x36.val=0
+            //  aux49_data.x37.val=0
+            //  aux49_data.x38.val=0
+            //  aux49_data.x39.val=0
+            //  aux49_data.x40.val=0
+            //  aux49_data.x42.val=0
+            //  aux49_data.x43.val=0
+            //  aux49_data.x44.val=0
+            //  aux49_data.x45.val=0
+            //  aux49_data.x46.val=0
+            //  aux49_data.x47.val=0
+            //  aux49_data.x48.val=0
+            //  page aux49_data
+            //}else if(leveling.va1.val==3) //MAX
+            //{
+            //  aux63_data.x0.val=0
+            //  aux63_data.x1.val=0
+            //  aux63_data.x2.val=0
+            //  aux63_data.x3.val=0
+            //  aux63_data.x4.val=0
+            //  aux63_data.x5.val=5
+            //  aux63_data.x6.val=0
+            //  aux63_data.x7.val=0
+            //  aux63_data.x8.val=0
+            //  aux63_data.x9.val=0
+            //  aux63_data.x10.val=0
+            //  aux63_data.x11.val=0
+            //  aux63_data.x12.val=0
+            //  aux63_data.x13.val=0
+            //  aux63_data.x14.val=0
+            //  aux63_data.x15.val=0
+            //  aux63_data.x16.val=0
+            //  aux63_data.x17.val=0
+            //  aux63_data.x18.val=0
+            //  aux63_data.x19.val=0
+            //  aux63_data.x20.val=0
+            //  aux63_data.x21.val=0
+            //  aux63_data.x22.val=0
+            //  aux63_data.x23.val=0
+            //  aux63_data.x24.val=0
+            //  aux63_data.x25.val=0
+            //  aux63_data.x26.val=0
+            //  aux63_data.x27.val=0
+            //  aux63_data.x28.val=0
+            //  aux63_data.x29.val=0
+            //  aux63_data.x30.val=0
+            //  aux63_data.x31.val=0
+            //  aux63_data.x32.val=0
+            //  aux63_data.x33.val=0
+            //  aux63_data.x34.val=0
+            //  aux63_data.x35.val=0
+            //  aux63_data.x36.val=0
+            //  aux63_data.x37.val=0
+            //  aux63_data.x38.val=0
+            //  aux63_data.x39.val=0
+            //  aux63_data.x40.val=0
+            //  aux63_data.x42.val=0
+            //  aux63_data.x43.val=0
+            //  aux63_data.x44.val=0
+            //  aux63_data.x45.val=0
+            //  aux63_data.x46.val=0
+            //  aux63_data.x47.val=0
+            //  aux63_data.x48.val=0
+            //  aux63_data.x49.val=0
+            //  aux63_data.x50.val=0
+            //  aux63_data.x51.val=0
+            //  aux63_data.x52.val=0
+            //  aux63_data.x53.val=0
+            //  aux63_data.x54.val=0
+            //  aux63_data.x55.val=0
+            //  aux63_data.x56.val=0
+            //  aux63_data.x57.val=0
+            //  aux63_data.x58.val=0
+            //  aux63_data.x59.val=0
+            //  aux63_data.x60.val=0
+            //  aux63_data.x61.val=0
+            //  aux63_data.x62.val=0
+            //  page aux63_data
+            //}
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t4  // id 6
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 16
+        y        : 205
+        w        : 238
+        h        : 37
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "若点击取消"
+        txt_maxl : 256
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Text t5  // id 7
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 16
+        y        : 240
+        w        : 238
+        h        : 52
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "将清除前一次自动调平测量数据"
+        txt_maxl : 256
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Timer tm_rest  // id 8
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }

@@ -1,20 +1,7 @@
 {
-  "scripts": [
-    {
-      "source": "Modified_Scripts/response_actions.py",
-      "destination": "display_connector/src/response_actions.py"
-    },
-    {
-      "source": "Modified_Scripts/display.py",
-      "destination": "display_connector/src/display.py"
-    },
-    {
-      "source": "Modified_Scripts/openneptune_display.py",
-      "destination": "display_connector/src/openneptune_display.py"
-    },
-    {
-      "source": "Modified_Scripts/config.py",
-      "destination": "display_connector/src/config.py"
-    }
-  ]
+  "name": "Slate",
+  "version": "0.1.5",
+  "author": "Ginobeano",
+  "description": "A simple theme based on Google's Material 3 Design.",
+  "supported_models": ["N4", "N4Pro", "N4Plus", "N4Max"]
 }
