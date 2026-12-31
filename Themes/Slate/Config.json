@@ -1,7 +1,0 @@
-{
-  "name": "Slate",
-  "version": "0.1.5",
-  "author": "Ginobeano",
-  "description": "A simple theme based on Google's Material 3 Design.",
-  "supported_models": ["N4", "N4Pro", "N4Plus", "N4Max"]
-}
