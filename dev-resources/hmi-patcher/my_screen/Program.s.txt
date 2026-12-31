@@ -1,0 +1,64 @@
+//以下代码只在上电时运行一次,一般用于全局变量定义和上电初始化数据
+//全局变量定义目前仅支持4字节有符号整形(int),不支持其他类型的全局变量声明,如需使用字符串类型可以在页面中使用变量控件来实现
+//全局变量定义
+int sys0=0,sys1=0,sys2=0
+int wifi_index=1
+int restFlag=0
+int restFlag1=0
+int restFlag2=0
+int enable_filment_check=0
+int status_led1=0
+int status_led2=0
+int langue
+int en_beep=0
+int en_dim=1
+int rest_count=0
+int default_dim=5
+int default_re_time=180
+int factory_dim=100
+int keybod_set
+int init_wait
+int is_init_error=0
+repo restFlag,1020
+if(restFlag!=0x12345678)
+{
+  //初始化eeprom
+  for(sys0=0;sys0<1020;sys0+=4)
+  {
+    wepo 0,sys0
+  }
+  //设置默认值
+  langue=1     //默认语言
+  en_beep=1   //默认有按键声音
+  printpause.t0.txt="" //默认打印文件名
+  restFlag2=0
+  restFlag1=0
+  printpause.printprocess.val=0
+  printpause.printvalue.txt=""
+  leveling.va1.val=0
+  //写默认值
+  wepo langue,0
+  wepo en_beep,50
+  wepo restFlag2,100
+  wepo restFlag1,105
+  wepo leveling.va1.val,120
+  wepo en_dim,130
+  //写标志值
+  wepo 0x12345678,1020
+}else
+{
+  //获取保存值
+  repo langue,0
+  repo printpause.t0.txt,10
+  repo en_beep,50
+  repo restFlag2,100
+  repo restFlag1,105
+  repo leveling.va1.val,120
+  repo en_dim,130
+}
+//baud=115200
+bauds=115200
+multiset.h0.val=50
+dim=multiset.h0.val
+com_star
+page 0                       //上电刷新第0页

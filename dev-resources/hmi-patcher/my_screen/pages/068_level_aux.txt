@@ -1,0 +1,688 @@
+Page level_aux  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 2
+        bco      : 65535  // #FFFFFF
+        pic      : 179
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+            }
+            t0.font=0
+            t1.font=0
+            t2.font=0
+            if(langue==0)
+            {
+              t0.font=1
+              t1.font=1
+              t2.font=1
+              t0.txt="请依次点击数字进行调平"
+              t1.txt="辅助调平"
+              t2.txt="完成每个点的辅助调平操作后请重新进行自动调平"
+            }else if(langue==1)
+            {
+              t0.txt="Click the icon to assist leveling"
+              t1.txt="Assist leveling"
+              t2.txt="Making sure to complete the\rassisted leveling operation\rat each point and re-run the\rauto leveling when done"
+            }else if(langue==2)
+            {
+              t0.txt="Haga clic en el icono para ayudar a subir de nivel"
+              t1.txt="ayudar a nivelar"
+              t2.txt="Asegurarse de completar la operación de nivelación asistida en cada punto y volver a ejecutar la nivelación automática cuando haya terminado"
+            }else if(langue==3)
+            {
+              t0.txt="Cliquez sur l'icône pour aider à la mise à niveau"
+              t1.txt="Aide à la mise à niveau"
+              t2.txt="Assurez-vous de terminer l'opération de nivellement assisté à chaque point et de relancer le nivellement automatique une fois terminé"
+            }else if(langue==4)
+            {
+              t0.txt="Fare clic sull'icona per facilitare il livellamento"
+              t1.txt="Aiuta il livellamento"
+              t2.txt="Assicurati di completare l'operazione di livellamento assistito in ogni punto e rieseguire il livellamento automatico una volta terminato"
+            }else if(langue==5)
+            {
+              t0.txt="Щелкните значок, чтобы помочь прокачке уровня"
+              t1.txt="Помощь в прокачке"
+              t2.txt="Обязательно завершите операцию выравнивания с помощью в каждой точке и повторно запустите автоматическое выравнивание, когда закончите"
+            }else if(langue==6)
+            {
+              t0.txt="Klicken Sie auf das Symbol, um die Nivellierung zu unterstützen"
+              t1.txt="Nivellierung unterstützen"
+              t2.txt="Stellen Sie sicher, dass Sie die unterstützte Nivellierung an jedem Punkt abschließen und die automatische Nivellierung erneut ausführen, wenn Sie fertig sind"
+            }else if(langue==7)
+            {
+              t0.font=1
+              t1.font=1
+              t2.font=1
+              t0.txt="アイコンをクリックして、平準化を支援します"
+              t1.txt="アシストレベリング"
+              t2.txt="各ポイントで補助レベリング操作を完了し、完了したら自動レベリングを再実行してください。"
+            }
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Page Exit Event
+            q1.picc=179
+            q2.picc=179
+            q3.picc=179
+            q4.picc=179
+            q5.picc=179
+            q6.picc=179
+            q7.picc=179
+
+Text t1  // id 1
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 65
+        y        : 7
+        w        : 143
+        h        : 37
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "辅助调平"
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Crop Picture q3  // id 2
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 14
+        y        : 125
+        w        : 80
+        h        : 77
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 179
+
+Crop Picture q4  // id 3
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 175
+        y        : 122
+        w        : 82
+        h        : 77
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 179
+
+Crop Picture q2  // id 4
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 19
+        y        : 202
+        w        : 76
+        h        : 81
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 179
+
+Crop Picture q7  // id 5
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 96
+        y        : 200
+        w        : 75
+        h        : 81
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 179
+
+Crop Picture q5  // id 6
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 181
+        y        : 202
+        w        : 71
+        h        : 75
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 179
+
+Crop Picture q1  // id 7
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 12
+        y        : 282
+        w        : 83
+        h        : 79
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 179
+
+Crop Picture q6  // id 8
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 172
+        y        : 283
+        w        : 85
+        h        : 82
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 179
+
+Text t0  // id 9
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 4
+        y        : 44
+        w        : 264
+        h        : 69
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "请依次点击数字进行调平"
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=100
+            }
+
+Hotspot m1  // id 10
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 25
+        y        : 299
+        w        : 60
+        h        : 52
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            q1.picc=35
+        Touch Release Event
+            //q3.picc=179
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Hotspot m2  // id 11
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 25
+        y        : 218
+        w        : 57
+        h        : 52
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            q2.picc=35
+        Touch Release Event
+            //q2.picc=179
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 2,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Hotspot m3  // id 12
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 26
+        y        : 138
+        w        : 54
+        h        : 50
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            q3.picc=35
+        Touch Release Event
+            //q5.picc=179
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 3,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Hotspot m4  // id 13
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 186
+        y        : 136
+        w        : 55
+        h        : 50
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            q4.picc=35
+        Touch Release Event
+            //q6.picc=179
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 4,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Hotspot m5  // id 14
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 185
+        y        : 219
+        w        : 61
+        h        : 50
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            q5.picc=35
+        Touch Release Event
+            //q4.picc=179
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 5,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Hotspot m6  // id 15
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 190
+        y        : 301
+        w        : 53
+        h        : 44
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            q6.picc=35
+        Touch Release Event
+            //q1.picc=179
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 6,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Hotspot m7  // id 16
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 107
+        y        : 217
+        w        : 59
+        h        : 54
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+            q7.picc=35
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 7,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t2  // id 17
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 9
+        y        : 370
+        w        : 256
+        h        : 108
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 0      // #000000
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "完成每个点的辅助调平操作后请重新进行自动调平"
+        txt_maxl : 512
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=100
+            }
+
+Timer tm_rest  // id 18
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }
+
+Hotspot m0  // id 19
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 50
+        h        : 47
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾

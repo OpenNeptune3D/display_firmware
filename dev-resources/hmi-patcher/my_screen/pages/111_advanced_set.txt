@@ -1,0 +1,1072 @@
+Page advanced_set  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 2
+        bco      : 65535  // #FFFFFF
+        pic      : 318
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+              q4.picc=150
+            }else if(en_dim==0)
+            {
+              q4.picc=88
+            }
+            if(en_beep==1)
+            {
+              advanced_set.keysound.pic=77
+            }else
+            {
+              advanced_set.keysound.pic=76
+            }
+            tm0.en=1
+            t0.font=0
+            t1.font=0
+            t2.font=0
+            t3.font=0
+            t4.font=0
+            t5.font=0
+            t6.font=0
+            t7.font=0
+            t8.font=1
+            if(langue==0)
+            {
+              t0.font=1
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t4.font=1
+              t5.font=1
+              t6.font=1
+              t7.font=1
+              t8.font=1
+              t0.txt="高级设置"
+              t1.txt="按键声音"
+              t2.txt="背光"
+              t3.txt="断电续打"
+              t4.txt="调平模式"
+              t5.txt="振纹优化"
+              t6.txt="喷头PID校准"
+              t7.txt="温度设置"
+              t8.txt="打印模式"
+            }else if(langue==1)
+            {
+              t0.txt="Advanced Settings"
+              t1.txt="Key Sound"
+              t2.txt="Backlight"
+              t3.txt="Power Loss Recovery"
+              t4.txt="Level Mode"
+              t5.txt="Input Shaper"
+              t6.txt="Nozzle PID Calibration"
+              t7.txt="Temperature Settings"
+              t8.txt="Print Mode"
+            }else if(langue==2)
+            {
+              t0.txt="Ajustes avanzados"
+              t1.txt="Sonido clave"
+              t2.txt="Iluminar desde el fondo"
+              t3.txt="Recuperacion de perdida de corriente"
+              t4.txt="Modo de nivel"
+              t5.txt="Conformación de entrada"
+              t6.txt="Calibración PID de boquilla"
+              t7.txt="Ajustes de temperatura"
+              t8.txt="Modo de impresión"
+            }else if(langue==3)
+            {
+              t0.txt="Réglages avancés"
+              t1.txt="Son des touches"
+              t2.txt="luminosité de l'écran"
+              t3.txt="Récupération après panne de courant "
+              t4.txt="Mode adaptatif de vitesse"
+              t5.txt="Mise en forme d'entrée"
+              t6.txt="Étalonnage PID de la buse"
+              t7.txt="Réglage de la température"
+              t8.txt="Mode d'impression"
+            }else if(langue==4)
+            {
+              t0.txt="Impostazioni avanzate"
+              t1.txt="Suono chiave"
+              t2.txt="luminosità dello schermo"
+              t3.txt="Recupero della perdita di potenza"
+              t4.txt="Mode niveau"
+              t5.txt="Modellazione dell'input"
+              t6.txt="Calibrazione PID dell'ugello"
+              t7.txt="Impostazioni di temperatura"
+              t8.txt="Modalità di stampa"
+            }else if(langue==5)
+            {
+              t0.txt="Расширенные настройки"
+              t1.txt="Ключевой звук"
+              t2.txt="Подсветка"
+              t3.txt="Восстановление после потери электропитания"
+              t4.txt=" ежим уровня "
+              t5.txt="Формирование ввода"
+              t6.txt="Калибровка ПИД-регулятора форсунки"
+              t7.txt="Настройки температуры"
+              t8.txt="Режим печати"
+            }else if(langue==6)
+            {
+              t0.txt="Erweiterte Einstellungen"
+              t1.txt="Schlüsselton"
+              t2.txt="Hintergrundbeleuchtung"
+              t3.txt="Wiederherstellung nach Stromausfall. "
+              t4.txt="Level-Modus"
+              t5.txt="Eingabegestaltung"
+              t6.txt="Düsen-PID-Kalibrierung"
+              t7.txt="Temperatureinstellungen"
+              t8.txt="Druckmodus"
+            }else if(langue==7)
+            {
+              t0.font=1
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t4.font=1
+              t5.font=1
+              t6.font=1
+              t7.font=1
+              t0.txt="高度な設定"
+              t1.txt="キー音"
+              t2.txt="バックライト"
+              t3.txt="停電復旧"
+              t4.txt="レベルモード"
+              t5.txt="入力整形"
+              t6.txt="ノズル PID 校正"
+              t7.txt="温度設定"
+              t8.txt="印刷モード"
+            }
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Button b2  // id 1
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 4
+        y        : 325
+        w        : 262
+        h        : 43
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        pic      : 65535
+        picc     : 318
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 319
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 10
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 5,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t7  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 42
+        y        : 332
+        w        : 178
+        h        : 33
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "温度设置"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b2,1
+        Touch Release Event
+            click b2,0
+
+Button b0  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 4
+        y        : 234
+        w        : 262
+        h        : 43
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        pic      : 65535
+        picc     : 318
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 319
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 10
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 3,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t0  // id 4
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 28
+        y        : 2
+        w        : 219
+        h        : 39
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "高级设置"
+        txt_maxl : 128
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Picture keysound  // id 5
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 222
+        y        : 157
+        w        : 39
+        h        : 20
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 76
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            if(en_beep==0)
+            {
+              en_beep=1
+              advanced_set.keysound.pic=77
+            }else
+            {
+              en_beep=0
+              advanced_set.keysound.pic=76
+            }
+            wepo en_beep,50
+
+Slider h0  // id 6
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 30
+        y        : 98
+        w        : 209
+        h        : 25
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        mode     : 0
+        sta      : 1
+        psta     : 0
+        wid      : 255
+        hig      : 255
+        dis      : 100
+        pic      : 65535
+        picc     : 65535
+        bco      : 65535  // #FFFFFF
+        pic1     : 65535
+        picc1    : 65535
+        bco1     : 2032   // #00FF84
+        pic2     : 65535
+        pco      : 25356  // #636163
+        val      : 50
+        maxval   : 50
+        minval   : 10
+        ch       : 25
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              multiset.h0.val=advanced_set.h0.val
+              dim=multiset.h0.val
+            }
+        Touch Move Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              multiset.h0.val=advanced_set.h0.val
+              dim=multiset.h0.val
+            }
+
+Text t2  // id 7
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 35
+        y        : 61
+        w        : 196
+        h        : 42
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "屏幕亮度"
+        txt_maxl : 32
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Timer tm0  // id 8
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 500
+        en       : 1
+    Events
+        Timer Event
+            dim=multiset.h0.val
+
+Hotspot m0  // id 9
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : -1
+        y        : 0
+        w        : 54
+        h        : 41
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            //page set
+
+Text t1  // id 10
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 42
+        y        : 148
+        w        : 178
+        h        : 33
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "按键声音"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Crop Picture q4  // id 11
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 11
+        y        : 65
+        w        : 25
+        h        : 25
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 88
+    Events
+        Touch Press Event
+            //if(en_beep==1)
+            //{
+            //  beep 50
+            //}
+            //if(q4.picc==88)
+            //{
+            //  q4.picc=138
+            //}else if(q4.picc==150)
+            //{
+            //  q4.picc=151
+            //}
+        Touch Release Event
+            //if(q4.picc==138)
+            //{
+            //  q4.picc=150
+            //  en_dim=1
+            //}else if(q4.picc==151)
+            //{
+            //  q4.picc=88
+            //  en_dim=0
+            //}
+            //wepo en_dim,130
+
+Timer tm_rest  // id 12
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }
+
+Text t3  // id 13
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 42
+        y        : 195
+        w        : 178
+        h        : 33
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "断电续打"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Picture p0  // id 14
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 222
+        y        : 202
+        w        : 39
+        h        : 20
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 76
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t5  // id 15
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 42
+        y        : 241
+        w        : 178
+        h        : 33
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "振纹优化"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b0,1
+        Touch Release Event
+            click b0,0
+
+Button b1  // id 16
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 4
+        y        : 281
+        w        : 262
+        h        : 43
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        pic      : 65535
+        picc     : 318
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 319
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 10
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 4,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t6  // id 17
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 42
+        y        : 288
+        w        : 178
+        h        : 33
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "喷头PID校准"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b1,1
+        Touch Release Event
+            click b1,0
+
+Button b3  // id 18
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 4
+        y        : 370
+        w        : 262
+        h        : 43
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        pic      : 65535
+        picc     : 318
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 319
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 10
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 6,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t8  // id 19
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 42
+        y        : 377
+        w        : 178
+        h        : 33
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "打印模式"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b3,1
+        Touch Release Event
+            click b3,0
+
+Button b4  // id 20
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 4
+        y        : 414
+        w        : 262
+        h        : 43
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        pic      : 65535
+        picc     : 318
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 319
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 10
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 7,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t4  // id 21
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 42
+        y        : 421
+        w        : 178
+        h        : 33
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "调平模式"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            click b4,1
+        Touch Release Event
+            click b4,0

@@ -1,0 +1,1007 @@
+Page main  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 2
+        bco      : 65535  // #FFFFFF
+        pic      : 0
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+            }
+            if(disp_q5.val==1)
+            {
+              vis q5,1
+              vis out_bedtemp,1
+            }else
+            {
+              vis q5,0
+              vis out_bedtemp,0
+            }
+            if(disp_q6.val==1)
+            {
+              vis q6,1
+            }else
+            {
+              vis q6,0
+            }
+            t0.font=0
+            t1.font=0
+            t2.font=0
+            t3.font=0
+            if(langue==0)
+            {
+              t0.font=1
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t0.txt="打印"
+              t1.txt="准备"
+              t2.txt="设置"
+              t3.txt="调平"
+            }else if(langue==1)
+            {
+              t0.txt="Print"
+              t1.txt="Prepare"
+              t2.txt="Settings"
+              t3.txt="Level"
+            }else if(langue==2)
+            {
+              t0.txt="Imprimir"
+              t1.txt="Preparación"
+              t2.txt="Ajustes"
+              t3.txt="Nivel"
+            }else if(langue==3)
+            {
+              t0.txt="Imprimer"
+              t1.txt="Préparer"
+              t2.txt="Réglages"
+              t3.txt="Niveler"
+            }else if(langue==4)
+            {
+              t0.txt="Stampa"
+              t1.txt="Preparare"
+              t2.txt="Impostazioni"
+              t3.txt="Livello"
+            }else if(langue==5)
+            {
+              t0.txt="Распечатать"
+              t1.txt="Подготовить"
+              t2.txt="Настройки"
+              t3.txt="Уровень"
+            }else if(langue==6)
+            {
+              t0.txt="Drucken"
+              t1.txt="Vorbereiten"
+              t2.txt="Einstellungen"
+              t3.txt="Niveau"
+            }else if(langue==7)
+            {
+              t0.font=1
+              t1.font=1
+              t2.font=1
+              t3.font=1
+              t0.txt="プリント"
+              t1.txt="準備"
+              t2.txt="設定"
+              t3.txt="レベリング"
+            }
+        Touch Press Event
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Crop Picture q2  // id 1
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 5
+        y        : 220
+        w        : 129
+        h        : 129
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 0
+
+Crop Picture q3  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 134
+        y        : 220
+        w        : 129
+        h        : 129
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 0
+
+Crop Picture q1  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 135
+        y        : 90
+        w        : 129
+        h        : 129
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 0
+
+Crop Picture q0  // id 4
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 6
+        y        : 90
+        w        : 129
+        h        : 129
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 0
+
+Text nozzletemp  // id 5
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 172
+        y        : 368
+        w        : 93
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "100"
+        txt_maxl : 20
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Text bedtemp  // id 6
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 172
+        y        : 403
+        w        : 93
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "100"
+        txt_maxl : 20
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Text t0  // id 7
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 12
+        y        : 173
+        w        : 119
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "打印"
+        txt_maxl : 64
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Text t1  // id 8
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 140
+        y        : 171
+        w        : 120
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "准备"
+        txt_maxl : 64
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Text t2  // id 9
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 12
+        y        : 301
+        w        : 119
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "设置"
+        txt_maxl : 64
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Text t3  // id 10
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 139
+        y        : 301
+        w        : 120
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "调平"
+        txt_maxl : 64
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Timer tm_rest  // id 11
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }
+
+Timer tm1  // id 12
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 500
+        en       : 1
+    Events
+        Timer Event
+            tm1_count.val++
+            if(tm1_count.val==1)
+            {
+              p1.pic=155
+              p2.pic=175
+            }else if(tm1_count.val==2)
+            {
+              p1.pic=156
+              p2.pic=176
+            }else if(tm1_count.val==3)
+            {
+              p1.pic=157
+              p2.pic=152
+              tm1_count.val=0
+            }
+
+Variable tm1_count  // id 13
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Picture p2  // id 14
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 46
+        y        : 115
+        w        : 48
+        h        : 48
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 175
+
+Hotspot m0  // id 15
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 13
+        y        : 98
+        w        : 115
+        h        : 116
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            //printh 5A A5
+            //printh 06
+            //printh 83
+            //printh 10 02
+            //printh 01
+            //printh 00 01
+            q0.picc=29
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            q0.picc=0
+
+Picture p3  // id 16
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 177
+        y        : 241
+        w        : 48
+        h        : 48
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 153
+
+Timer tm2  // id 17
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 1
+    Events
+        Timer Event
+            tm2_count.val++
+            if(tm2_count.val==1)
+            {
+              //p3.pic=153
+              //p4.pic=183
+            }else if(tm2_count.val==2)
+            {
+              //p3.pic=154
+              //p4.pic=184
+            }else if(tm2_count.val==3)
+            {
+              //p3.pic=158
+              //p4.pic=185
+              tm2_count.val=0
+            }
+
+Variable tm2_count  // id 18
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Hotspot m3  // id 19
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 141
+        y        : 223
+        w        : 115
+        h        : 116
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            //printh 5A A5
+            //printh 06
+            //printh 83
+            //printh 10 3E
+            //printh 01
+            //printh 00 0C
+            q3.picc=29
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            q3.picc=0
+            //page warn_rdlevel
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 4,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Picture p4  // id 20
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 176
+        y        : 113
+        w        : 48
+        h        : 48
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 183
+
+Hotspot m1  // id 21
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 140
+        y        : 98
+        w        : 115
+        h        : 116
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            //printh 5A A5
+            //printh 06
+            //printh 83
+            //printh 10 3E
+            //printh 01
+            //printh 00 03
+            q1.picc=29
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            q1.picc=0
+            //page premove
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 2,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Picture p1  // id 22
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 47
+        y        : 241
+        w        : 48
+        h        : 48
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        pic      : 155
+
+Hotspot m2  // id 23
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 13
+        y        : 224
+        w        : 115
+        h        : 116
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            //printh 5A A5
+            //printh 06
+            //printh 83
+            //printh 10 3E
+            //printh 01
+            //printh 00 0B
+            q2.picc=29
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            q2.picc=0
+            //page set
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 3,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text x_pos  // id 24
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 59
+        y        : 367
+        w        : 65
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "???"
+        txt_maxl : 20
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Text y_pos  // id 25
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 59
+        y        : 403
+        w        : 65
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "???"
+        txt_maxl : 20
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Text z_pos  // id 26
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 59
+        y        : 440
+        w        : 65
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "???"
+        txt_maxl : 20
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Crop Picture q4  // id 27
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 187
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 356
+
+Crop Picture q5  // id 28
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 137
+        y        : 438
+        w        : 30
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 163
+
+Text out_bedtemp  // id 29
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 172
+        y        : 440
+        w        : 93
+        h        : 30
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 0
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 0
+        ycen     : 1
+        pw       : 0
+        txt      : "100"
+        txt_maxl : 20
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Variable disp_q5  // id 30
+    Attributes
+        vscope   : 1
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0
+
+Crop Picture q6  // id 31
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 204
+        y        : 0
+        w        : 68
+        h        : 60
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        picc     : 314
+
+Variable disp_q6  // id 32
+    Attributes
+        vscope   : 1
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        txt      : "newtxt"
+        txt_maxl : 10
+        val      : 0

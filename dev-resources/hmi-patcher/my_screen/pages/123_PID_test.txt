@@ -1,0 +1,452 @@
+Page PID_test  // id 0
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 0
+        y        : 0
+        w        : 272
+        h        : 480
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        up       : 255
+        down     : 255
+        left     : 255
+        right    : 255
+        sta      : 2
+        bco      : 65535  // #FFFFFF
+        pic      : 326
+    Events
+        Preinitialize Event
+            if(en_dim==1)
+            {
+              tm_rest.en=1
+            }
+            t0.font=0
+            t1.font=0
+            b0.font=0
+            if(langue==0)
+            {
+              t0.font=1
+              t1.font=1
+              b0.font=1
+              t0.txt="喷头PID校准"
+              t1.txt="设定目标温度后点击开始进行校准"
+              b0.txt="开始检测"
+            }else if(langue==1)
+            {
+              t0.txt="Nozzle PID Calibration"
+              t1.txt="After setting the target temperature, click the start button for detection"
+              b0.txt="Start detection"
+            }else if(langue==2)
+            {
+              t0.txt="Calibración PID de boquilla"
+              t1.txt="Después de establecer la temperatura objetivo, haga clic en la tecla inicio para detectar."
+              b0.txt="Comienzan las pruebas"
+            }else if(langue==3)
+            {
+              t0.txt="Étalonnage PID de la buse"
+              t1.txt="Appuyez sur la touche START après avoir défini la température cible pour la détection"
+              b0.txt="Commencer la détection"
+            }else if(langue==4)
+            {
+              t0.txt="Calibrazione PID dell'ugello"
+              t1.txt="Dopo aver impostato la temperatura di destinazione, fare clic sul pulsante di avvio per il rilevamento"
+              b0.txt="Avvia il rilevamento"
+            }else if(langue==5)
+            {
+              t0.txt="Калибровка ПИД-регулятора форсунки"
+              t1.txt="Установите целевую температуру и нажмите кнопку для начала проверки."
+              b0.txt="Начинаем проверку."
+            }else if(langue==6)
+            {
+              t0.txt="Düsen-PID-Kalibrierung"
+              t1.txt="Nachdem Sie die Zieltemperatur eingestellt haben, klicken Sie zur Erkennung auf die Starttaste"
+              b0.txt="Erkennung starten"
+            }else if(langue==7)
+            {
+              t0.font=1
+              t1.font=1
+              b0.font=1
+              t0.txt="ノズル PID 校正"
+              t1.txt="目標温度を設定したらスタートボタンをクリックして検出"
+              b0.txt="検出を開始"
+            }
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+
+Text t0  // id 1
+    Attributes
+        vscope   : 1
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 28
+        y        : 2
+        w        : 219
+        h        : 39
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "喷头PID检测"
+        txt_maxl : 128
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+
+Hotspot m0  // id 2
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : -1
+        y        : 0
+        w        : 54
+        h        : 41
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 0,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t1  // id 3
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 12
+        y        : 55
+        w        : 246
+        h        : 123
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "设定目标温度后点击开始按键进行校准"
+        txt_maxl : 128
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Button b0  // id 4
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 13
+        y        : 270
+        w        : 251
+        h        : 54
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        pic      : 65535
+        picc     : 326
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 327
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : "开始检测"
+        txt_maxl : 100
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Press Event
+            if(en_beep==1)
+            {
+              beep 50
+            }
+            if(en_dim==1)
+            {
+              rest_count=0
+              tm_rest.en=1
+              dim=multiset.h0.val
+            }
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 3,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Timer tm_rest  // id 5
+    Attributes
+        vscope   : 0
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        tim      : 1000
+        en       : 0
+    Events
+        Timer Event
+            dim=multiset.h0.val
+            rest_count++
+            if(rest_count>=default_re_time)
+            {
+              dim=default_dim
+              rest_count=0
+              tm_rest.en=0
+            }
+
+Button b1  // id 6
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 36
+        y        : 181
+        w        : 45
+        h        : 44
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        pic      : 65535
+        picc     : 326
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 327
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 100
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 1,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Button b2  // id 7
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 188
+        y        : 181
+        w        : 45
+        h        : 44
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 0
+        style    : 4
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        pic      : 65535
+        picc     : 326
+        bco      : 50712  // #C6C3C6
+        pic2     : 65535
+        picc2    : 327
+        bco2     : 1024   // #008200
+        pco      : 65535  // #FFFFFF
+        pco2     : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        val      : 0
+        txt      : ""
+        txt_maxl : 100
+        isbr     : 0
+        spax     : 0
+        spay     : 0
+    Events
+        Touch Release Event
+            prints 0x65,1   // 帧头
+            prints dp,1     // 当前页面ID
+            prints 2,1      // 控件号
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+            prints 0xff,1   // 帧尾
+
+Text t2  // id 8
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 91
+        y        : 187
+        w        : 90
+        h        : 35
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : ""
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
+
+Text t3  // id 9
+    Attributes
+        vscope   : 0
+        drag     : 0
+        sendkey  : 0
+        aph      : 127
+        movex    : 0
+        movey    : 0
+        x        : 104
+        y        : 236
+        w        : 90
+        h        : 35
+        effect   : 0
+        first    : 0
+        time     : 300
+        lockobj  : 0
+        groupid0 : 0
+        groupid1 : 0
+        sta      : 3
+        style    : 0
+        key      : 255
+        borderc  : 0      // #000000
+        borderw  : 2
+        font     : 1
+        bco      : 65535  // #FFFFFF
+        picc     : 65535
+        pic      : 65535
+        pco      : 65535  // #FFFFFF
+        xcen     : 1
+        ycen     : 1
+        pw       : 0
+        txt      : "200/200℃"
+        txt_maxl : 64
+        isbr     : 1
+        spax     : 0
+        spay     : 0
