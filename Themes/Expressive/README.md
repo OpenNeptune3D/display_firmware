@@ -10,7 +10,8 @@ All functions of the stock Elegoo UI in a new layout: OpenNeptune blue, Material
 - Dialogs are sheets at the bottom with large stacked buttons.
 
 Every component and id of the stock UI 1.2.16 is unchanged, so display_connector drives this theme as the stock
-display (`display_type` is `elegoo` in Config.json, and the installer sets it up).
+display (`display_type` is `elegoo` in Config.json, and the installer sets it up). The installer also turns off the model name that
+display_connector writes over the home page, because the theme has its own.
 
 What behaves differently from stock:
 

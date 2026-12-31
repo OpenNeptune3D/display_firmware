@@ -41,11 +41,19 @@ function prepare_environment {
         || error_exit "Failed to install Python dependencies."
 }
 
+# Run awk on display_connector.cfg and save the result: edit_config <awk arguments>
+function edit_config {
+    local temp_file status=0
+    temp_file=$(mktemp) || return 1
+    { awk "$@" "$CONFIG_FILE" > "$temp_file" && cat "$temp_file" > "$CONFIG_FILE"; } || status=1
+    rm -f "$temp_file"
+    return "$status"
+}
+
 # Set display_type in the [general] section of display_connector.cfg, replacing any
 # existing value. An empty type removes it, which selects the stock Elegoo display.
 function set_display_type {
     local display_type="$1"
-    local temp_file
 
     if [[ ! -f "$CONFIG_FILE" ]]; then
         if [[ -n "$display_type" ]]; then
@@ -54,8 +62,7 @@ function set_display_type {
         return 0
     fi
 
-    temp_file=$(mktemp) || return 1
-    if awk -v display_type="$display_type" '
+    edit_config -v display_type="$display_type" '
         /^[ \t]*\[/ {
             in_general = ($0 ~ /^[ \t]*\[general\]/)
             print
@@ -73,18 +80,39 @@ function set_display_type {
                 print "display_type = " display_type
             }
         }
-    ' "$CONFIG_FILE" > "$temp_file" && cat "$temp_file" > "$CONFIG_FILE"; then
-        rm -f "$temp_file"
-    else
-        rm -f "$temp_file"
-        return 1
-    fi
+    '
 }
 
-# Flash a TFT file, then switch display_connector to the matching display type
+# display_connector writes the model name and a line below it over the home page.
+# "off" renames both settings, so it leaves the name to the theme; "on" restores them.
+# They are not commented out, because display_connector drops comments when it saves.
+function set_model_name {
+    [[ -f "$CONFIG_FILE" ]] || return 0
+    edit_config -v show="$1" '
+        /^[ \t]*\[/ { in_main = ($0 ~ /^[ \t]*\[main_screen\]/) }
+        {
+            setting = $0
+            sub(/^[ \t]+/, "", setting)
+            renamed = sub(/^disabled_/, "", setting)
+            off = renamed || sub(/^;[ \t]*/, "", setting)
+            key = tolower(setting)
+            sub(/[ \t]*[=:].*$/, "", key)
+            known = in_main && (key == "display_name" || key == "display_name_line_color")
+        }
+        # First pass: find the settings in use, because a duplicate would break the file
+        NR == FNR { if (known && !off) used[key] = 1; next }
+        known && show == "on" && off && !used[key] { print setting; used[key] = 1; next }
+        known && show == "off" && !off { print "disabled_" setting; next }
+        known && show == "off" && renamed && used[key] { next }
+        { print }
+    ' "$CONFIG_FILE"
+}
+
+# Flash a TFT file, then set the matching display type and model name (on or off) in display_connector
 function flash_firmware {
     local tft_file="$1"
     local display_type="$2"
+    local model_name="$3"
 
     [[ -f "$tft_file" ]] || error_exit "Firmware file not found: $tft_file"
     prepare_environment
@@ -97,7 +125,7 @@ function flash_firmware {
     "$VENV_PATH/bin/python3" "$FIRMWARE_PATH/Nexus.py" -i "$tft_file" -u 115200 -p "$SERIAL_PORT" \
         || error_exit "Firmware flashing failed. display_connector.cfg was not changed. Run this script again before using the screen."
 
-    set_display_type "$display_type" \
+    { set_display_type "$display_type" && set_model_name "$model_name"; } \
         || error_exit "The firmware was flashed, but $CONFIG_FILE could not be updated."
     echo "Updated display_connector.cfg."
     sync
@@ -136,7 +164,7 @@ if [[ "$firmware_choice" != "1" && "$firmware_choice" != "2" ]]; then
 fi
 
 if [[ "$firmware_choice" == "2" ]]; then
-    flash_firmware "$CONNECTOR_PATH/dev-resources/UI_1.2.14_240705.tft" ""
+    flash_firmware "$CONNECTOR_PATH/dev-resources/UI_1.2.14_240705.tft" "" on
     offer_reboot
     exit 0
 fi
@@ -181,6 +209,10 @@ if [[ "$(theme_value "$selected_theme" display_type)" == "elegoo" ]]; then
     supported_versions="$CONNECTOR_PATH/src/elegoo_display"
 fi
 
+# A theme with its own model name on the home page
+model_name="on"
+[[ "$(theme_value "$selected_theme" model_name)" == "theme" ]] && model_name="off"
+
 # display_connector lists the theme firmware versions it can drive
 theme_version=$(theme_value "$selected_theme" version)
 if ! grep -rqF "\"$theme_version\"" "$supported_versions" 2>/dev/null; then
@@ -192,5 +224,5 @@ if ! grep -rqF "\"$theme_version\"" "$supported_versions" 2>/dev/null; then
     fi
 fi
 
-flash_firmware "$THEMES_PATH/$selected_theme/$THEME_TFT" "$theme_display_type"
+flash_firmware "$THEMES_PATH/$selected_theme/$THEME_TFT" "$theme_display_type" "$model_name"
 offer_reboot
